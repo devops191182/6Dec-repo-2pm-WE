@@ -1,0 +1,4 @@
+---
+-name: creating server
+-hosts: localhost
+  task: ....sssss
