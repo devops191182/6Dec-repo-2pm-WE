@@ -5,9 +5,5 @@
   - name: creating web server
   apt:
    - name: nginx
-<<<<<<< HEAD
 
-=======
-   - status: enable
->>>>>>> 7b31af8cd07497d417c49e594b44b2d673ed567a
   
