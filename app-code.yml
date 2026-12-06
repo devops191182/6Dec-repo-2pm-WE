@@ -2,3 +2,8 @@
 -name: creating server
 -hosts: localhost
   task: new
+  - name: creating web server
+  apt:
+   - name: nginx
+
+  
