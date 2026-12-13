@@ -22,11 +22,7 @@ Resources:
             Statement:
               - Effect: Allow
                 Action:
-                  - s3:GetObject
                   - s3:ListBucket
-                  - s3:PutObject
-                  - ec2:Describe*
-                  - iam:*
                 Resource:
                   - '*'
 
