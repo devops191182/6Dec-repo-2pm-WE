@@ -13,12 +13,6 @@ Resources:
           ToPort: 3306
           CidrIp: 0.0.0.0/0 # Restrict this to your VPC CIDR or App Security Group
 
-  RDSSubnetGroup:
-    Type: AWS::RDS::DBSubnetGroup
-    Properties:
-      DBSubnetGroupDescription: Subnet group for RDS MySQL instance
-      SubnetIds: subnet-0e4b10e443f2a05ee
-
   MySQLDBInstance:
     Type: AWS::RDS::DBInstance
     DeletionPolicy: Snapshot
@@ -34,7 +28,6 @@ Resources:
       ManageMasterUserPassword: true # Automatically manages password in AWS Secrets Manager
       VPCSecurityGroups:
         - !GetAtt RDSSecurityGroup.GroupId
-      DBSubnetGroupName: !Ref RDSSubnetGroup
       PubliclyAccessible: false
       BackupRetentionPeriod: 7
 
