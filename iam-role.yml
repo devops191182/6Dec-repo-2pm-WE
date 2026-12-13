@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: IAM Role 
+
+Resources:
+  MyServiceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: 2pm-role-demo
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - ec2.amazonaws.com
+            Action:
+              - sts:AssumeRole
+      Policies:
+        - PolicyName: s3-ec2-inline-policy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:ListBucket
+                Resource:
+                  - '*'
+
+Outputs:
+  RoleArn:
+    Description: ARN of the newly created IAM Role
+    Value: !GetAtt MyServiceRole.Arn
